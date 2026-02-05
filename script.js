@@ -401,37 +401,106 @@ document.querySelectorAll("[data-count]").forEach(el => {
   counterObserver.observe(el);
 });
 
-// ===== SCROLL REVEAL =====
-const revealObserver = new IntersectionObserver((entries) => {
+// ===== SCROLL ANIMATIONS =====
+// Assign stagger index (--i) to children of stagger containers
+document.querySelectorAll('[data-anim="stagger-up"], [data-anim="stagger-scale"]').forEach(container => {
+  Array.from(container.children).forEach((child, i) => {
+    child.style.setProperty('--i', i);
+  });
+});
+
+// Single observer for all animated elements
+const animObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      entry.target.style.opacity = "1";
-      entry.target.style.transform = "translateY(0)";
-      revealObserver.unobserve(entry.target);
+      entry.target.classList.add('animated');
+      animObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+}, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
 
-document.querySelectorAll(".audience-card, .audience-features li").forEach((el, i) => {
-  el.style.opacity = "0";
-  el.style.transform = "translateY(24px)";
-  el.style.transition = `opacity 0.5s ease ${i % 4 * 0.08}s, transform 0.5s ease ${i % 4 * 0.08}s`;
-  revealObserver.observe(el);
+document.querySelectorAll('[data-anim]').forEach(el => {
+  animObserver.observe(el);
+});
+
+// ===== INTERACTIVE BOOKING WIDGET =====
+// Service toggle
+document.querySelectorAll('.service-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.service-item').forEach(s => s.classList.remove('selected'));
+    item.classList.add('selected');
+  });
+});
+
+// Calendar day toggle
+document.querySelectorAll('.cal-day').forEach(day => {
+  day.addEventListener('click', () => {
+    document.querySelectorAll('.cal-day').forEach(d => d.classList.remove('active'));
+    day.classList.add('active');
+  });
+});
+
+// Time slot toggle (skip disabled ones)
+document.querySelectorAll('.time-slot:not(.disabled)').forEach(slot => {
+  slot.addEventListener('click', () => {
+    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+    slot.classList.add('selected');
+  });
 });
 
 // ===== CUSTOM CURSOR =====
-const cursor = document.createElement('div');
-cursor.classList.add('custom-cursor');
-document.body.appendChild(cursor);
+const dot = document.createElement('div');
+const ring = document.createElement('div');
+dot.classList.add('cursor-dot');
+ring.classList.add('cursor-ring');
+document.body.appendChild(dot);
+document.body.appendChild(ring);
+
+let mouseX = 0, mouseY = 0;
+let ringX = 0, ringY = 0;
 
 document.addEventListener('mousemove', (e) => {
-  cursor.style.left = e.clientX + 'px';
-  cursor.style.top = e.clientY + 'px';
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  // Dot follows instantly
+  dot.style.left = mouseX + 'px';
+  dot.style.top = mouseY + 'px';
 });
 
-document.querySelectorAll('a, button, .portfolio-item, .bento-card, .profile-mock').forEach(el => {
-  el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
-  el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+// Ring follows with smooth lerp
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.15;
+  ringY += (mouseY - ringY) * 0.15;
+  ring.style.left = ringX + 'px';
+  ring.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// Hover detection on interactive elements
+document.querySelectorAll('a, button, .portfolio-item, .bento-card, .profile-mock, .btn-store, .service-item, .time-slot, .cal-day, .social-icon').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    dot.classList.add('hovering');
+    ring.classList.add('hovering');
+  });
+  el.addEventListener('mouseleave', () => {
+    dot.classList.remove('hovering');
+    ring.classList.remove('hovering');
+  });
+});
+
+// Click feedback
+document.addEventListener('mousedown', () => ring.classList.add('clicking'));
+document.addEventListener('mouseup', () => ring.classList.remove('clicking'));
+
+// Hide cursor when leaving window
+document.addEventListener('mouseleave', () => {
+  dot.style.opacity = '0';
+  ring.style.opacity = '0';
+});
+document.addEventListener('mouseenter', () => {
+  dot.style.opacity = '';
+  ring.style.opacity = '';
 });
 
 // ===== MOBILE MENU =====
