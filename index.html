@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turmak.uz — Sartaroshxona uchun yagona ekotizim</title>
+  <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap');</style>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="nav-logo">
+        <span>&#9986;</span>turmak.uz
+      </a>
+      
+      <!-- Desktop Links -->
+      <div class="nav-links">
+        <a href="#users" class="nav-link" data-i18n="nav_feat">Imkoniyatlar</a>
+        <a href="#barbers" class="nav-link" data-i18n="nav_barber">Sartaroshlar</a>
+        <a href="#shops" class="nav-link" data-i18n="nav_shop">Barbershoplar</a>
+      </div>
+
+      <!-- Desktop Actions -->
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="uz">UZ</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="#" class="nav-btn" data-i18n="nav_login">Kirish</a>
+      </div>
+
+      <!-- Mobile Toggle -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#users" class="nav-link" onclick="closeMenu()" data-i18n="nav_feat">Imkoniyatlar</a>
+    <a href="#barbers" class="nav-link" onclick="closeMenu()" data-i18n="nav_barber">Sartaroshlar</a>
+    <a href="#shops" class="nav-link" onclick="closeMenu()" data-i18n="nav_shop">Barbershoplar</a>
+    
+    <div class="mobile-actions">
+       <!-- Cloned actions for mobile -->
+       <div class="lang-switch">
+          <button class="lang-btn active" data-lang="uz">UZ</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+       </div>
+    </div>
+    <a href="#" class="nav-btn" data-i18n="nav_login">Kirish</a>
+  </div>
+
+  <!-- HERO SECTION (CENTERED) -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-glow"></div>
+    <div class="container hero-content">
+      <div class="hero-badge" data-i18n="hero_badge" data-aos="fade-up">Sartaroshlar, Barbershoplar, va Mijozlar</div>
+      <h1 data-i18n="hero_title" data-aos="fade-up" data-aos-delay="100">Sartaroshxona uchun<br>yagona ekotizim</h1>
+      <p class="hero-desc" data-i18n="hero_desc" data-aos="fade-up" data-aos-delay="200">Mijozlar uchun bir bosishda qulay bron. Sartaroshxonalar uchun to'liq CRM tizimi — hammasi bitta ilovada.</p>
+      
+      <div class="store-btns" data-aos="fade-up" data-aos-delay="300">
+        <a href="#" class="btn-store">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          <div class="store-info">
+            <span class="store-sm" data-i18n="store_download">Yuklab olish</span>
+            <span class="store-lg">App Store</span>
+          </div>
+        </a>
+        <a href="#" class="btn-store">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/></svg>
+          <div class="store-info">
+            <span class="store-sm" data-i18n="store_get">Yuklab olish</span>
+            <span class="store-lg">Google Play</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-item">FADE <span>•</span> BEARD <span>•</span> STYLING <span>•</span> COLOR <span>•</span> TRIM <span>•</span> SHAVE <span>•</span> DESIGN <span>•</span></div>
+      <div class="marquee-item">FADE <span>•</span> BEARD <span>•</span> STYLING <span>•</span> COLOR <span>•</span> TRIM <span>•</span> SHAVE <span>•</span> DESIGN <span>•</span></div>
+      <div class="marquee-item">FADE <span>•</span> BEARD <span>•</span> STYLING <span>•</span> COLOR <span>•</span> TRIM <span>•</span> SHAVE <span>•</span> DESIGN <span>•</span></div>
+      <div class="marquee-item">FADE <span>•</span> BEARD <span>•</span> STYLING <span>•</span> COLOR <span>•</span> TRIM <span>•</span> SHAVE <span>•</span> DESIGN <span>•</span></div>
+    </div>
+  </div>
+
+  <!-- BENTO GRID (USERS) -->
+  <section class="bento-section" id="users">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="tag" data-i18n="users_tag">Mijozlar uchun</span>
+        <h2 data-i18n="users_title">Bir bosishda qulay bron</h2>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Card 1 -->
+        <div class="bento-card bento-large" data-aos="fade-up">
+          <div class="bento-content">
+            <div class="bento-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <h3 data-i18n="u1_title">Yaqindagi sartaroshxonalar</h3>
+            <p data-i18n="u1_desc">Xarita orqali eng yaqin va qulay sartaroshxonalarni toping.</p>
+          </div>
+        </div>
+
+        <!-- Card 2 (Tall) -->
+        <div class="bento-card bento-tall" data-aos="fade-up" data-aos-delay="100">
+          <div class="bento-content">
+            <div class="bento-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <h3 data-i18n="u2_title">Bir bosishda bron</h3>
+            <p data-i18n="u2_desc">Moslashuvchan jadval. O'zingizga mos vaqtni tanlang va band qiling.</p>
+            
+            <!-- Detailed Booking Widget -->
+            <div class="booking-widget" style="margin-top: 20px;">
+              <div class="calendar-strip">
+                <div class="cal-day"><span data-i18n="demo_mon">Dush</span><span>23</span></div>
+                <div class="cal-day active"><span data-i18n="demo_tue">Sesh</span><span>24</span></div>
+                <div class="cal-day"><span data-i18n="demo_wed">Chor</span><span>25</span></div>
+                <div class="cal-day"><span data-i18n="demo_thu">Pay</span><span>26</span></div>
+              </div>
+              <div class="service-select">
+                <!-- Selected Item -->
+                <div class="service-item selected">
+                  <div>
+                    <div class="svc-name" data-i18n="demo_svc">Fade Soch turmagi</div>
+                    <div class="svc-meta">45 min • $20</div>
+                  </div>
+                  <div class="svc-radio"></div>
+                </div>
+                <!-- Unselected Item -->
+                <div class="service-item">
+                  <div>
+                    <div class="svc-name" data-i18n="demo_svc2">Soch + Soqol</div>
+                    <div class="svc-meta">60 min • $30</div>
+                  </div>
+                  <div class="svc-radio"></div>
+                </div>
+
+                <div class="time-grid" style="margin-top:20px;">
+                  <div class="time-slot" style="opacity:0.5; text-decoration:line-through;">10:00</div>
+                  <div class="time-slot selected">11:00</div>
+                  <div class="time-slot">12:30</div>
+                </div>
+                <div class="book-btn" style="margin-top: 15px;" data-i18n="demo_book_btn">Bron qilish</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bento-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="bento-content">
+            <div class="bento-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <h3 data-i18n="u3_title">Reyting va sharhlar</h3>
+            <p data-i18n="u3_desc">Portfolio, reyting va sharhlar orqali eng yaxshi sartaroshni tanlang.</p>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bento-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="bento-content">
+            <div class="bento-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+            <h3 data-i18n="u4_title">Qulay to'lov</h3>
+            <p data-i18n="u4_desc">Payme, naqd yoki karta — o'zingizga qulay usulda to'lang.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS SECTION -->
+  <section class="steps-wrap">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="tag" data-i18n="steps_tag">Qanday ishlaydi</span>
+        <h2 data-i18n="steps_title">3 oddiy qadam</h2>
+      </div>
+
+      <div class="timeline" data-aos="fade-up">
+        <div class="step-item">
+          <div class="step-circle">1</div>
+          <h3 data-i18n="step1_title">Ilovani yuklab oling</h3>
+          <p data-i18n="step1_desc">App Store yoki Google Play'dan bepul yuklab oling.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-circle">2</div>
+          <h3 data-i18n="step2_title">Ro'yxatdan o'ting</h3>
+          <p data-i18n="step2_desc">Telefon raqamingiz orqali 1 daqiqada hisob yarating.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-circle">3</div>
+          <h3 data-i18n="step3_title">Bron qiling yoki boshqaring</h3>
+          <p data-i18n="step3_desc">Mijoz sifatida bron qiling yoki biznesingizni CRM orqali boshqaring.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARBERS SECTION (NEW FEATURE ROWS) -->
+  <section class="feature-section" id="barbers">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="tag" data-i18n="barber_new_tag">Barberlar uchun</span>
+        <h2 data-i18n="barber_new_title">Shaxsiy Brendingizni Yarating</h2>
+      </div>
+
+      <!-- Feature 1 -->
+      <div class="feature-row" data-aos="fade-up">
+        <div class="feature-text">
+          <h3 data-i18n="bn1_title">Portfoliongizni namoyish eting</h3>
+          <p data-i18n="bn1_desc">Eng yaxshi ishlaringizni yuklang va mijozlarga o'z mahoratingizni ko'rsating.</p>
+          <ul class="check-list">
+            <li><span class="check-icon">✓</span> <span data-i18n="bn1_li1">Professional galereya</span></li>
+            <li><span class="check-icon">✓</span> <span data-i18n="bn1_li2">Haqiqiy mijozlar sharhlari</span></li>
+            <li><span class="check-icon">✓</span> <span data-i18n="bn1_li3">Xizmatlar katalogi</span></li>
+          </ul>
+        </div>
+        <div class="feature-img">
+          <div class="profile-mock">
+            <div class="profile-header">
+              <div class="profile-avatar">BM</div>
+              <div style="flex:1;">
+                <div class="profile-info">
+                  <h4>Bekzod Master</h4>
+                  <div style="display:flex; align-items:center; gap:5px; margin-top:4px;">
+                    <span style="font-size:10px; background:var(--bg-3); padding:2px 6px; border-radius:4px; color:var(--primary);">turmak.uz/bekzod</span>
+                    <span style="font-size:10px; color:var(--text-dim);">🔗</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-grid">
+              <div class="portfolio-item">
+                <div class="portfolio-img bg-mock-1"></div>
+                <div class="like-overlay">❤️ 24</div>
+              </div>
+              <div class="portfolio-item">
+                <div class="portfolio-img bg-mock-2"></div>
+                <div class="like-overlay">❤️ 56</div>
+              </div>
+              <div class="portfolio-item">
+                <div class="portfolio-img bg-mock-3"></div>
+                <div class="like-overlay">❤️ 12</div>
+              </div>
+              <div class="portfolio-item">
+                <div class="portfolio-img bg-mock-4"></div>
+                <div class="like-overlay">❤️ 9</div>
+              </div>
+              <div class="portfolio-item">
+                <div class="portfolio-img bg-mock-5"></div>
+                <div class="like-overlay">❤️ 102</div>
+              </div>
+              <div class="portfolio-item">
+                <div class="portfolio-img bg-mock-6"></div>
+                <div class="like-overlay">❤️ 41</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="feature-row" data-aos="fade-up">
+        <div class="feature-text">
+          <h3 data-i18n="bn2_title">Daromadingizni oshiring</h3>
+          <p data-i18n="bn2_desc">Mijozlar to'g'ridan-to'g'ri ilova orqali sizga yoziladi. Vositachilarsiz.</p>
+          <ul class="check-list">
+            <li><span class="check-icon">✓</span> <span data-i18n="bn2_li1">0% komissiya (startda)</span></li>
+            <li><span class="check-icon">✓</span> <span data-i18n="bn2_li2">To'g'ridan-to'g'ri to'lovlar</span></li>
+            <li><span class="check-icon">✓</span> <span data-i18n="bn2_li3">Mijozlar bazasi</span></li>
+          </ul>
+        </div>
+        <div class="feature-img">
+          <!-- Stats Mockup -->
+          <div class="profile-mock revenue-card">
+            <div class="revenue-label" data-aos="fade-up" data-aos-delay="0">Bu oydagi daromad</div>
+            <div class="revenue-amount" data-aos="zoom-in" data-aos-delay="100" data-aos-duration="600">12,500,000</div>
+            <div class="revenue-progress-bg" data-aos="fade-right" data-aos-delay="300">
+              <div class="revenue-progress-bar"></div>
+            </div>
+            <div class="revenue-goal" data-aos="fade-up" data-aos-delay="400">Maqsad: 15,000,000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOPS SECTION (BENTO) -->
+  <section class="bento-section" id="shops">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="tag" data-i18n="shops_tag">Barbershoplar uchun</span>
+        <h2 data-i18n="shops_title">Mukammal CRM tizimi</h2>
+      </div>
+
+      <div class="bento-grid">
+         <!-- Card 1 (CRM DASHBOARD) -->
+         <div class="bento-card bento-tall" data-aos="fade-up">
+          <div class="bento-content">
+            <div class="bento-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+            <h3 data-i18n="s1_title">CRM tizimi</h3>
+            <p data-i18n="s1_desc">Mijozlar bazasi, tashriflar tarixi va moliyaviy hisobotlar bitta joyda.</p>
+            
+            <!-- High Fidelity CRM Mockup -->
+            <div class="crm-mockup" style="margin-top: 20px; width: 100%;">
+              <div class="crm-stat-row">
+                <div class="crm-metric">
+                  <div class="metric-label" data-i18n="crm_rev">Daromad</div>
+                  <div class="metric-val">$12.4k</div>
+                  <div class="metric-change">+15%</div>
+                </div>
+                <div class="crm-metric">
+                  <div class="metric-label" data-i18n="crm_cli">Mijozlar</div>
+                  <div class="metric-val">342</div>
+                  <div class="metric-change">+4%</div>
+                </div>
+              </div>
+              <div class="crm-chart-area">
+                <svg width="100%" height="100%" preserveAspectRatio="none" style="overflow:visible">
+                  <defs>
+                    <linearGradient id="gradient" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="var(--primary)" />
+                      <stop offset="100%" stop-color="transparent" />
+                    </linearGradient>
+                  </defs>
+                  <g class="crm-line">
+                    <polygon points="0,120 0,80 50,60 100,90 150,40 200,50 250,10 300,120" />
+                    <polyline points="0,80 50,60 100,90 150,40 200,50 250,10" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-card" data-aos="fade-up">
+          <div class="bento-content">
+            <div class="bento-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+            <h3 data-i18n="s3_title">Biznes tahlil</h3>
+            <p data-i18n="s3_desc">Daromad, mijozlar oqimi va o'sish ko'rsatkichlarini kuzatib boring.</p>
+          </div>
+        </div>
+
+        <div class="bento-card" data-aos="fade-up">
+          <div class="bento-content">
+            <div class="bento-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+            <h3 data-i18n="s4_title">Smart Eslatmalar</h3>
+            <p data-i18n="s4_desc">Mijozlaringizga avtomatik eslatmalar yuboring, vaqtni tejang.</p>
+          </div>
+        </div>
+
+        <div class="bento-card bento-large" data-aos="fade-up">
+          <div class="bento-content">
+            <div class="bento-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+            <h3 data-i18n="s2_title">Jadval nazorati</h3>
+            <p data-i18n="s2_desc">Barcha xodimlarning ish grafigini qulay tarzda boshqaring.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card" data-aos="zoom-in">
+        <div class="cta-grid">
+          <div class="cta-text-content">
+            <h2 data-i18n="download_title">Turmak.uz ni hoziroq yuklab oling</h2>
+            <p data-i18n="download_desc" style="margin: 16px 0 32px; color: var(--text-secondary);">Mijozlar uchun qulay bron, sartaroshxonalar uchun mukammal CRM.</p>
+            <div class="store-btns">
+              <a href="#" class="btn-store">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                <div class="store-info">
+                  <span class="store-sm" data-i18n="store_download">Yuklab olish</span>
+                  <span class="store-lg">App Store</span>
+                </div>
+              </a>
+              <a href="#" class="btn-store">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/></svg>
+                <div class="store-info">
+                  <span class="store-sm" data-i18n="store_get">Yuklab olish</span>
+                  <span class="store-lg">Google Play</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div class="cta-visual">
+            <div class="phone-mockup phone-3d-wrap float cta-phone-wrap">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="app-header">
+                  <div class="app-logo">turmak</div>
+                  <div class="app-nav"></div>
+                </div>
+                <!-- Screen Content -->
+                <div style="padding:20px; text-align:center; margin-top:40px;">
+                  <h3 style="color:var(--text); font-size:24px; margin-bottom:10px;">Booking Confirmed</h3>
+                  <div style="width:60px; height:60px; background:var(--primary); border-radius:50%; margin:0 auto 20px; display:grid; place-items:center; color:#000; font-size:30px;">✓</div>
+                  <p style="color:var(--text-dim);">Your haircut with <strong>Fade Master</strong> is set for 14:00.</p>
+                </div>
+                <div style="position:absolute; bottom:20px; left:20px; right:20px; background:var(--bg-card); padding:15px; border-radius:12px; border:1px solid var(--border);">
+                  <div style="font-size:12px; color:var(--text-dim);">Upcoming Appointment</div>
+                  <div style="font-size:16px; font-weight:700; color:var(--text);">Today, 14:00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-big-text" data-aos="fade-up" data-aos-anchor-placement="bottom-bottom">turmak.uz</div>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-col">
+          <div class="logo"><span>&#9986;</span>turmak.uz</div>
+          <p style="margin-top:16px; font-size:14px; color:var(--text-dim); line-height:1.6;">Sartaroshxona biznesini yuritish va mijozlar oqimini oshirish uchun eng yaxshi vosita.</p>
+          <div class="socials" style="margin-top:24px;">
+            <a href="#" class="social-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+            <a href="#" class="social-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="f_prod">Mahsulot</h4>
+          <div class="footer-links">
+            <a href="#" data-i18n="f_feat">Xususiyatlar</a>
+            <a href="#" data-i18n="f_price">Narxlar</a>
+            <a href="#" data-i18n="f_faq">FAQ</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="f_comp">Kompaniya</h4>
+          <div class="footer-links">
+            <a href="#" data-i18n="f_about">Biz haqimizda</a>
+            <a href="#" data-i18n="f_contact">Aloqa</a>
+            <a href="#" data-i18n="f_blog">Blog</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="f_legal">Yuridik</h4>
+          <div class="footer-links">
+            <a href="#" data-i18n="f_priv">Maxfiylik siyosati</a>
+            <a href="#" data-i18n="f_terms">Foydalanish shartlari</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div style="font-size:12px; color:var(--text-dim);">&copy; 2026 Turmak.uz. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    AOS.init({ once: true, offset: 50, duration: 800 });
+  </script>
+</body>
+</html>
