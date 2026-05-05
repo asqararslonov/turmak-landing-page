@@ -3,18 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Turmak.uz — Sartaroshxona uchun yagona ekotizim</title>
+  <title>Turmak.uz — Sartaroshxona bron qilish</title>
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://turmak.uz">
+  <meta property="og:title"       content="Turmak.uz — Barbershoplar uchun platforma">
+  <meta property="og:description" content="Mijozlar uchun qulay bron, barberlar uchun to'liq CRM. O'zbekistondagi eng yaxshi barbershoplar bitta ilovada.">
+  <meta property="og:image"       content="https://turmak.uz/banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card"       content="summary_large_image">
+  <meta name="twitter:image"      content="https://turmak.uz/banner.png">
   <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap');</style>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- NAVBAR -->
-  <!-- NAVBAR -->
   <nav class="navbar" id="navbar">
     <div class="container nav-container">
       <a href="#" class="nav-logo">
-        <span>&#9986;</span>turmak.uz
+        turmak<span class="logo-tld">.uz</span>
       </a>
       
       <!-- Desktop Links -->
@@ -22,6 +30,7 @@
         <a href="#users" class="nav-link" data-i18n="nav_feat">Imkoniyatlar</a>
         <a href="#barbers" class="nav-link" data-i18n="nav_barber">Sartaroshlar</a>
         <a href="#shops" class="nav-link" data-i18n="nav_shop">Barbershoplar</a>
+        <a href="#waitlist" class="nav-waitlist-btn" data-i18n="nav_waitlist">Navbat</a>
       </div>
 
       <!-- Desktop Actions -->
@@ -35,7 +44,6 @@
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
           <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <a href="#" class="nav-btn" data-i18n="nav_login">Kirish</a>
       </div>
 
       <!-- Mobile Toggle -->
@@ -50,6 +58,7 @@
     <a href="#users" class="nav-link" onclick="closeMenu()" data-i18n="nav_feat">Imkoniyatlar</a>
     <a href="#barbers" class="nav-link" onclick="closeMenu()" data-i18n="nav_barber">Sartaroshlar</a>
     <a href="#shops" class="nav-link" onclick="closeMenu()" data-i18n="nav_shop">Barbershoplar</a>
+    <a href="#waitlist" class="nav-waitlist-btn" onclick="closeMenu()" data-i18n="nav_waitlist">Navbat</a>
     
     <div class="mobile-actions">
        <!-- Cloned actions for mobile -->
@@ -59,7 +68,6 @@
           <button class="lang-btn" data-lang="en">EN</button>
        </div>
     </div>
-    <a href="#" class="nav-btn" data-i18n="nav_login">Kirish</a>
   </div>
 
   <!-- HERO SECTION (CENTERED) -->
@@ -67,24 +75,15 @@
     <div class="hero-bg-glow"></div>
     <div class="container hero-content">
       <div class="hero-badge" data-i18n="hero_badge">Sartaroshlar, Barbershoplar, va Mijozlar</div>
-      <h1 data-i18n="hero_title">Sartaroshxona uchun<br>yagona ekotizim</h1>
-      <p class="hero-desc" data-i18n="hero_desc">Mijozlar uchun bir bosishda qulay bron. Sartaroshxonalar uchun to'liq CRM tizimi — hammasi bitta ilovada.</p>
+      <h1 data-i18n="hero_title">Barbershoplar uchun<br>yagona ekotizim</h1>
+      <p class="hero-desc" data-i18n="hero_desc">Mijozlar uchun istalgan vaqtda qulay band qilish. Barbershoplar uchun to'liq CRM tizimi — barchasi bitta ilovada.</p>
 
-      <div class="store-btns">
-        <a href="#" class="btn-store">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-          <div class="store-info">
-            <span class="store-sm" data-i18n="store_download">Yuklab olish</span>
-            <span class="store-lg">App Store</span>
-          </div>
+      <div class="waitlist-hero-cta">
+        <a href="#waitlist" class="btn-waitlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span data-i18n="waitlist_btn">Erta kirishga ro'yxatdan o'ting</span>
         </a>
-        <a href="#" class="btn-store">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/></svg>
-          <div class="store-info">
-            <span class="store-sm" data-i18n="store_get">Yuklab olish</span>
-            <span class="store-lg">Google Play</span>
-          </div>
-        </a>
+        <p class="waitlist-hint" data-i18n="waitlist_hint">Bepul · Ilk foydalanuvchilar uchun maxsus imtiyozlar</p>
       </div>
     </div>
   </section>
@@ -282,17 +281,43 @@
             <li><span class="check-icon">✓</span> <span data-i18n="bn2_li1">0% komissiya (startda)</span></li>
             <li><span class="check-icon">✓</span> <span data-i18n="bn2_li2">To'g'ridan-to'g'ri to'lovlar</span></li>
             <li><span class="check-icon">✓</span> <span data-i18n="bn2_li3">Mijozlar bazasi</span></li>
+            <li><span class="check-icon">✓</span> <span data-i18n="bn2_li4">Ilova ichida oson topilish</span></li>
           </ul>
         </div>
         <div class="feature-img" data-anim="fade-left">
-          <!-- Stats Mockup -->
-          <div class="profile-mock revenue-card">
-            <div class="revenue-label">Bu oydagi daromad</div>
-            <div class="revenue-amount">12,500,000</div>
+          <!-- Revenue Mockup -->
+          <div class="profile-mock rev-widget">
+            <div class="rev-top">
+              <div class="rev-label" data-i18n="rev_label">Bu oydagi daromad</div>
+              <div class="rev-badge">🎉 +25% bronlar</div>
+            </div>
+            <div class="rev-amount-row">
+              <div class="revenue-amount">12,500,000</div>
+              <div class="rev-currency">so'm</div>
+            </div>
             <div class="revenue-progress-bg">
               <div class="revenue-progress-bar"></div>
             </div>
-            <div class="revenue-goal">Maqsad: 15,000,000</div>
+            <div class="rev-foot">
+              <span class="revenue-goal" data-i18n="rev_goal">Maqsad: 15,000,000</span>
+              <span class="rev-pct">75%</span>
+            </div>
+            <div class="rev-stats">
+              <div class="rev-stat">
+                <div class="rev-stat-val">47</div>
+                <div class="rev-stat-lbl" data-i18n="rev_stat_bookings">Bronlar</div>
+              </div>
+              <div class="rev-stat-divider"></div>
+              <div class="rev-stat">
+                <div class="rev-stat-val">4.9★</div>
+                <div class="rev-stat-lbl" data-i18n="rev_stat_rating">Reyting</div>
+              </div>
+              <div class="rev-stat-divider"></div>
+              <div class="rev-stat">
+                <div class="rev-stat-val">23</div>
+                <div class="rev-stat-lbl" data-i18n="rev_stat_clients">Mijozlar</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -374,66 +399,139 @@
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta-section">
+  <!-- WAITLIST SECTION -->
+  <section class="waitlist-section" id="waitlist">
+    <div class="wl-bg-glow"></div>
     <div class="container">
-      <div class="cta-card" data-anim="scale-up">
-        <div class="cta-grid">
-          <div class="cta-text-content">
-            <h2 data-i18n="download_title">Turmak.uz ni hoziroq yuklab oling</h2>
-            <p data-i18n="download_desc" style="margin: 16px 0 32px; color: var(--text-secondary);">Mijozlar uchun qulay bron, sartaroshxonalar uchun mukammal CRM.</p>
-            <div class="store-btns">
-              <a href="#" class="btn-store">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                <div class="store-info">
-                  <span class="store-sm" data-i18n="store_download">Yuklab olish</span>
-                  <span class="store-lg">App Store</span>
-                </div>
-              </a>
-              <a href="#" class="btn-store">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/></svg>
-                <div class="store-info">
-                  <span class="store-sm" data-i18n="store_get">Yuklab olish</span>
-                  <span class="store-lg">Google Play</span>
-                </div>
-              </a>
-            </div>
-          </div>
+      <div class="wl-grid">
 
-          <div class="cta-visual">
-            <div class="phone-mockup phone-3d-wrap float cta-phone-wrap">
-              <div class="phone-notch"></div>
-              <div class="phone-screen">
-                <div class="app-header">
-                  <div class="app-logo">turmak</div>
-                  <div class="app-nav"></div>
-                </div>
-                <!-- Screen Content -->
-                <div style="padding:20px; text-align:center; margin-top:40px;">
-                  <h3 style="color:var(--text); font-size:24px; margin-bottom:10px;">Booking Confirmed</h3>
-                  <div style="width:60px; height:60px; background:var(--primary); border-radius:50%; margin:0 auto 20px; display:grid; place-items:center; color:#000; font-size:30px;">✓</div>
-                  <p style="color:var(--text-dim);">Your haircut with <strong>Fade Master</strong> is set for 14:00.</p>
-                </div>
-                <div style="position:absolute; bottom:20px; left:20px; right:20px; background:var(--bg-card); padding:15px; border-radius:12px; border:1px solid var(--border);">
-                  <div style="font-size:12px; color:var(--text-dim);">Upcoming Appointment</div>
-                  <div style="font-size:16px; font-weight:700; color:var(--text);">Today, 14:00</div>
-                </div>
-              </div>
+        <!-- LEFT: Copy -->
+        <div class="wl-copy" data-anim="fade-left">
+          <span class="tag wl-tag" data-i18n="wl_tag">Erta kirish</span>
+          <h2 class="wl-copy-title" data-i18n="wl_section_title">Navbatga yoziling.<br><em>Birinchi bo'ling.</em></h2>
+          <p class="wl-copy-desc" data-i18n="wl_section_desc">Turmak.uz tez orada ishga tushmoqda. Birinchi foydalanuvchilar uchun maxsus imtiyozlar, bepul kirish va prioritet qo'llab-quvvatlash.</p>
+          <ul class="wl-perks">
+            <li>
+              <span class="perk-dot"></span>
+              <span data-i18n="wl_perk1">Ilovaga birinchi kirish huquqi</span>
+            </li>
+            <li>
+              <span class="perk-dot"></span>
+              <span data-i18n="wl_perk2">Boshlang'ich davrda 0% komissiya</span>
+            </li>
+            <li>
+              <span class="perk-dot"></span>
+              <span data-i18n="wl_perk3">Jamoamiz bilan to'g'ridan-to'g'ri aloqa</span>
+            </li>
+          </ul>
+          <div class="wl-counter">
+            <div class="wl-avatars">
+              <div class="wl-av">J</div>
+              <div class="wl-av">A</div>
+              <div class="wl-av">S</div>
+              <div class="wl-av wl-av-more">+</div>
             </div>
+            <span data-i18n="wl_counter">200+ kishi allaqachon ro'yxatda</span>
           </div>
         </div>
+
+        <!-- RIGHT: Form -->
+        <div class="wl-form-wrap" data-anim="fade-right">
+          <div class="wl-form-card">
+
+            <!-- Form inner -->
+            <div id="wlFormInner">
+              <div class="wl-form-header">
+                <div class="wl-form-icon">✦</div>
+                <h3 data-i18n="wl_form_title">Ro'yxatdan o'ting</h3>
+                <p data-i18n="wl_form_sub">To'rt savol · Bir daqiqa</p>
+              </div>
+              <form id="waitlistForm" onsubmit="submitWaitlist(event)" novalidate>
+
+                <div class="wlf-field">
+                  <label class="wlf-label" for="wlName" data-i18n="wl_name">Ismingiz</label>
+                  <input class="wlf-input" type="text" id="wlName" required autocomplete="name"
+                    data-i18n-ph="wl_name_ph" placeholder="Masalan: Jasur Karimov">
+                </div>
+
+                <div class="wlf-field">
+                  <label class="wlf-label" for="wlPhone" data-i18n="wl_phone">Telefon raqam</label>
+                  <div class="wlf-input-wrap">
+                    <span class="wlf-prefix">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </span>
+                    <input class="wlf-input wlf-input-icon" type="tel" id="wlPhone" required autocomplete="tel"
+                      placeholder="+998 90 123 45 67">
+                  </div>
+                </div>
+
+                <div class="wlf-field">
+                  <label class="wlf-label" data-i18n="wl_role">Siz kimsiiz?</label>
+                  <div class="wlf-roles">
+                    <label class="wlf-role">
+                      <input type="radio" name="wlRole" value="user" checked>
+                      <span class="wlf-role-card">
+                        <span class="wlf-role-ico">👤</span>
+                        <span class="wlf-role-txt" data-i18n="wl_user">Mijoz</span>
+                      </span>
+                    </label>
+                    <label class="wlf-role">
+                      <input type="radio" name="wlRole" value="master">
+                      <span class="wlf-role-card">
+                        <span class="wlf-role-ico">✂️</span>
+                        <span class="wlf-role-txt" data-i18n="wl_master">Barber</span>
+                      </span>
+                    </label>
+                    <label class="wlf-role">
+                      <input type="radio" name="wlRole" value="owner">
+                      <span class="wlf-role-card">
+                        <span class="wlf-role-ico">🏪</span>
+                        <span class="wlf-role-txt" data-i18n="wl_owner">Egasi</span>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="wlf-field">
+                  <label class="wlf-label" for="wlTelegram" data-i18n="wl_telegram">Telegram username</label>
+                  <div class="wlf-input-wrap">
+                    <span class="wlf-prefix wlf-prefix-tg">@</span>
+                    <input class="wlf-input wlf-input-icon" type="text" id="wlTelegram" required autocomplete="off"
+                      placeholder="username">
+                  </div>
+                </div>
+
+                <button type="submit" class="wlf-submit" id="wlSubmitBtn">
+                  <span data-i18n="wl_submit">Ro'yxatga olish</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+
+              </form>
+            </div>
+
+            <!-- Success inner -->
+            <div id="wlSuccessInner" style="display:none;" class="wlf-success">
+              <div class="wlf-success-ring">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h3 data-i18n="wl_success_title">Ro'yxatga oldingiz!</h3>
+              <p data-i18n="wl_success_desc">Tez orada Telegram orqali siz bilan bog'lanamiz.</p>
+            </div>
+
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-big-text">turmak.uz</div>
     <div class="container">
       <div class="footer-top" data-anim="fade-up">
         <div class="footer-col">
-          <div class="logo"><span>&#9986;</span>turmak.uz</div>
+          <div class="logo">turmak<span class="logo-tld">.uz</span></div>
           <p style="margin-top:16px; font-size:14px; color:var(--text-dim); line-height:1.6;">Sartaroshxona biznesini yuritish va mijozlar oqimini oshirish uchun eng yaxshi vosita.</p>
           <div class="socials" style="margin-top:24px;">
             <a href="#" class="social-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>

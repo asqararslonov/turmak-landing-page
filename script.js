@@ -4,6 +4,7 @@ const translations = {
     hero_badge: "Sartaroshlar, Barbershoplar, va Mijozlar",
     hero_title: "Barbershoplar uchun<br>yagona ekotizim",
     hero_desc: "Mijozlar uchun istalgan vaqtda qulay band qilish. Barbershoplar uchun to'liq CRM tizimi — barchasi bitta ilovada.",
+
     nav_feat: "Imkoniyatlar",
     nav_barber: "Sartaroshlar",
     nav_shop: "Barbershoplar",
@@ -60,6 +61,8 @@ const translations = {
     shops_tag: "Barbershoplar uchun",
     shops_title: "Mukammal CRM tizimi",
     shops_desc: "Barbershop boshqaruvi uchun hammasi bitta ilovada: CRM, statistika va nazorat.",
+    steps_tag: "Qanday ishlaydi",
+    steps_title: "3 oddiy qadam",
 
     // Mockup Internals
     crm_rev: "Daromad",
@@ -74,26 +77,32 @@ const translations = {
 
     // Barber Specific (Masters)
     barber_new_tag: "Barberlar uchun",
-    barber_new_title: "O'z ish joyingizni boshqaring",
-    bn1_title: "Jarayonni nazorat qiling",
-    bn1_desc: "Bronlar, vaqt va daromadni to'liq nazorat qiling. Avtomatlashtirish uchun havolangizni ulashing.",
-    bn1_li1: "Shaxsiy bron havolasi",
-    bn1_li2: "Mijozlarga ommaviy xabar",
-    bn1_li3: "Kelmaslikdan (No-show) himoya",
-    bn2_title: "Yangi mijozlarni toping",
-    bn2_desc: "Ilova orqali minglab yangi mijozlarga ega bo'ling. Vaqtingizni qadrlang.",
+    barber_new_title: "Shaxsiy Brendingizni Yarating",
+    bn1_title: "Portfoliongizni namoyish eting",
+    bn1_desc: "Eng yaxshi ishlaringizni yuklang va mijozlarga o'z mahoratingizni ko'rsating.",
+    bn1_li1: "Professional galereya",
+    bn1_li2: "Haqiqiy mijozlar sharhlari",
+    bn1_li3: "Xizmatlar katalogi",
+    bn2_title: "Daromadingizni oshiring",
+    bn2_desc: "Mijozlar to'g'ridan-to'g'ri ilova orqali sizga yoziladi. Vositachilarsiz.",
     bn2_li1: "0% komissiya (startda)",
     bn2_li2: "To'g'ridan-to'g'ri to'lovlar",
     bn2_li3: "Mijozlar bazasi",
+    bn2_li4: "Ilova ichida oson topilish",
+    rev_label: "Bu oydagi daromad",
+    rev_goal: "Maqsad: 15,000,000",
+    rev_stat_bookings: "Bronlar",
+    rev_stat_rating: "Reyting",
+    rev_stat_clients: "Mijozlar",
 
-    s1_title: "Grafiklarni kuzatish",
-    s1_desc: "Barber ish jadvallarini real vaqtda kuzatib boring.",
-    s2_title: "Ko'proq bronlar",
-    s2_desc: "Jamoangizni band qiling va bo'sh vaqtlarni to'ldiring.",
-    s3_title: "To'liq nazorat",
-    s3_desc: "Bitta ilova orqali butun biznesni ko'ring — ortiqcha dasturlarsiz.",
-    s4_title: "Ijara va Hisob",
-    s4_desc: "Kreslo ijarasi va jamoa daromadlarini oson boshqaring.",
+    s1_title: "CRM tizimi",
+    s1_desc: "Mijozlar bazasi, tashriflar tarixi va moliyaviy hisobotlar bitta joyda.",
+    s2_title: "Jadval nazorati",
+    s2_desc: "Barcha xodimlarning ish grafigini qulay tarzda boshqaring.",
+    s3_title: "Biznes tahlil",
+    s3_desc: "Daromad, mijozlar oqimi va o'sish ko'rsatkichlarini kuzatib boring.",
+    s4_title: "Smart Eslatmalar",
+    s4_desc: "Mijozlaringizga avtomatik eslatmalar yuboring, vaqtni tejang.",
     step1_title: "Ilovani yuklab oling",
     step1_desc: "App Store yoki Google Play'dan bepul yuklab oling.",
     step2_title: "Ro'yxatdan o'ting",
@@ -103,7 +112,30 @@ const translations = {
     download_title: "Turmak.uz ni hoziroq yuklab oling",
     download_desc: "Mijozlar uchun qulay bron, barbershoplar uchun mukammal CRM.",
     footer_desc: "Barberlar, barbershoplar va mijozlarni bitta platformada bog'laydigan xizmat.",
-    footer_rights: "Barcha huquqlar himoyalangan."
+    footer_rights: "Barcha huquqlar himoyalangan.",
+    nav_waitlist: "Navbat",
+    waitlist_btn: "Navbatga yoziling",
+    waitlist_hint: "Bepul · Ilk foydalanuvchilar uchun maxsus imtiyozlar",
+    wl_tag: "Erta kirish",
+    wl_section_title: "Navbatga yoziling.<br><em>Birinchi bo'ling.</em>",
+    wl_section_desc: "Turmak.uz tez orada ishga tushmoqda. Birinchi foydalanuvchilar uchun maxsus imtiyozlar, bepul kirish va prioritet qo'llab-quvvatlash.",
+    wl_perk1: "Ilovaga birinchi kirish huquqi",
+    wl_perk2: "Boshlang'ich davrda 0% komissiya",
+    wl_perk3: "Jamoamiz bilan to'g'ridan-to'g'ri aloqa",
+    wl_counter: "200+ kishi allaqachon ro'yxatda",
+    wl_form_title: "Ro'yxatdan o'ting",
+    wl_form_sub: "To'rt savol · Bir daqiqa",
+    wl_name: "Ismingiz",
+    wl_name_ph: "Masalan: Jasur Karimov",
+    wl_phone: "Telefon raqam",
+    wl_role: "Siz kimsiz?",
+    wl_user: "Mijoz",
+    wl_master: "Barber",
+    wl_owner: "Egasi",
+    wl_telegram: "Telegram username",
+    wl_submit: "Ro'yxatga olish",
+    wl_success_title: "Tabriklaymiz!",
+    wl_success_desc: "Tez orada Telegram orqali siz bilan bog'lanamiz."
   },
   ru: {
     nav_feat: "Возможности",
@@ -179,26 +211,34 @@ const translations = {
 
     // Barber Specific (Masters)
     barber_new_tag: "Для барберов",
-    barber_new_title: "Управляйте своим креслом",
-    bn1_title: "Контролируйте процесс",
-    bn1_desc: "Управляйте записями, временем и доходом. Делитесь ссылкой для автоматизации.",
-    bn1_li1: "Личная ссылка для записи",
-    bn1_li2: "Рассылка клиентам",
-    bn1_li3: "Защита от неявок (No-show)",
-    bn2_title: "Получайте новых клиентов",
-    bn2_desc: "Находите новых клиентов через приложение. Защитите свое время.",
+    barber_new_title: "Создайте личный бренд",
+    bn1_title: "Покажите своё портфолио",
+    bn1_desc: "Загрузите лучшие работы и продемонстрируйте мастерство клиентам.",
+    bn1_li1: "Профессиональная галерея",
+    bn1_li2: "Настоящие отзывы клиентов",
+    bn1_li3: "Каталог услуг",
+    bn2_title: "Увеличьте свой доход",
+    bn2_desc: "Клиенты записываются напрямую через приложение. Без посредников.",
     bn2_li1: "0% комиссия (на старте)",
     bn2_li2: "Прямые платежи",
     bn2_li3: "Клиентская база",
+    bn2_li4: "Лёгкое обнаружение в приложении",
+    rev_label: "Доход за месяц",
+    rev_goal: "Цель: 15,000,000",
+    rev_stat_bookings: "Записи",
+    rev_stat_rating: "Рейтинг",
+    rev_stat_clients: "Клиенты",
 
-    s1_title: "Мониторинг графиков",
-    s1_desc: "Следите за расписанием барберов в реальном времени.",
-    s2_title: "Больше записей",
-    s2_desc: "Обеспечьте полную загрузку команды.",
-    s3_title: "Полная видимость",
-    s3_desc: "Вся картина бизнеса в одном приложении — без лишних программ.",
-    s4_title: "Аренда и Учет",
-    s4_desc: "Легко управляйте арендой кресел и командным доходом.",
+    steps_tag: "Как это работает",
+    steps_title: "3 простых шага",
+    s1_title: "CRM система",
+    s1_desc: "База клиентов, история посещений и финансовые отчёты в одном месте.",
+    s2_title: "Управление графиком",
+    s2_desc: "Удобно управляйте расписанием всей команды.",
+    s3_title: "Бизнес-аналитика",
+    s3_desc: "Отслеживайте доход, поток клиентов и показатели роста.",
+    s4_title: "Умные напоминания",
+    s4_desc: "Отправляйте автоматические напоминания клиентам, экономьте время.",
     step1_title: "Скачайте приложение",
     step1_desc: "Бесплатно в App Store или Google Play.",
     step2_title: "Регистрация",
@@ -208,7 +248,30 @@ const translations = {
     download_title: "Скачайте Turmak.uz сейчас",
     download_desc: "Удобная запись для клиентов, идеальная CRM для барбершопов.",
     footer_desc: "Сервис, объединяющий барбершопы, барберов и клиентов на одной платформе.",
-    footer_rights: "Все права защищены."
+    footer_rights: "Все права защищены.",
+    nav_waitlist: "Очередь",
+    waitlist_btn: "Записаться в очередь",
+    waitlist_hint: "Бесплатно · Особые привилегии первым пользователям",
+    wl_tag: "Ранний доступ",
+    wl_section_title: "Встаньте в очередь.<br><em>Будьте первыми.</em>",
+    wl_section_desc: "Turmak.uz скоро запускается. Первым пользователям — особые привилегии, бесплатный доступ и приоритетная поддержка.",
+    wl_perk1: "Первый доступ к приложению",
+    wl_perk2: "0% комиссия в начальный период",
+    wl_perk3: "Прямая связь с нашей командой",
+    wl_counter: "200+ человек уже в списке",
+    wl_form_title: "Зарегистрироваться",
+    wl_form_sub: "Четыре вопроса · Одна минута",
+    wl_name: "Ваше имя",
+    wl_name_ph: "Например: Иван Иванов",
+    wl_phone: "Номер телефона",
+    wl_role: "Кто вы?",
+    wl_user: "Клиент",
+    wl_master: "Барбер",
+    wl_owner: "Владелец",
+    wl_telegram: "Telegram username",
+    wl_submit: "Зарегистрироваться",
+    wl_success_title: "Поздравляем!",
+    wl_success_desc: "Мы свяжемся с вами через Telegram в ближайшее время."
   },
   en: {
     nav_feat: "Features",
@@ -284,26 +347,34 @@ const translations = {
 
     // Barber Specific (Masters)
     barber_new_tag: "For Barbers",
-    barber_new_title: "Manage your own chair",
-    bn1_title: "Take control",
-    bn1_desc: "Take control of your bookings, time and income. Share your booking link to automate.",
-    bn1_li1: "Custom Booking Link",
-    bn1_li2: "Client Blasts",
-    bn1_li3: "No-show Policies",
-    bn2_title: "Get new clients",
-    bn2_desc: "Get new clients with in-app discovery. Protect your time.",
+    barber_new_title: "Build Your Personal Brand",
+    bn1_title: "Showcase Your Portfolio",
+    bn1_desc: "Upload your best work and demonstrate your craft to potential clients.",
+    bn1_li1: "Professional gallery",
+    bn1_li2: "Real client reviews",
+    bn1_li3: "Service catalog",
+    bn2_title: "Grow Your Income",
+    bn2_desc: "Clients book you directly through the app. No middlemen.",
     bn2_li1: "0% Commission (at start)",
     bn2_li2: "Direct Payments",
     bn2_li3: "Client Database",
+    bn2_li4: "Easy in-app discovery",
+    rev_label: "This month's revenue",
+    rev_goal: "Goal: 15,000,000",
+    rev_stat_bookings: "Bookings",
+    rev_stat_rating: "Rating",
+    rev_stat_clients: "Clients",
 
-    s1_title: "Real-time Schedules",
-    s1_desc: "Monitor barber schedules in real time.",
-    s2_title: "More Bookings",
-    s2_desc: "Keep your team busy with more bookings.",
-    s3_title: "Full Visibility",
-    s3_desc: "Get full visibility from one app — no extra apps needed.",
-    s4_title: "Booth Rent",
-    s4_desc: "Track booth rent and manage team efficiently.",
+    steps_tag: "How it works",
+    steps_title: "3 simple steps",
+    s1_title: "CRM System",
+    s1_desc: "Client database, visit history, and financial reports in one place.",
+    s2_title: "Schedule Control",
+    s2_desc: "Manage your entire team's schedule with ease.",
+    s3_title: "Business Analytics",
+    s3_desc: "Track revenue, client flow, and growth metrics.",
+    s4_title: "Smart Reminders",
+    s4_desc: "Send automated reminders to clients and save time.",
     step1_title: "Download App",
     step1_desc: "Free on App Store or Google Play.",
     step2_title: "Register",
@@ -313,7 +384,30 @@ const translations = {
     download_title: "Download Turmak.uz Now",
     download_desc: "Seamless booking for clients, powerful CRM for barbershops.",
     footer_desc: "A platform connecting barbers, barbershops, and clients in one place.",
-    footer_rights: "All rights reserved."
+    footer_rights: "All rights reserved.",
+    nav_waitlist: "Waitlist",
+    waitlist_btn: "Join the Waitlist",
+    waitlist_hint: "Free · Exclusive perks for early users",
+    wl_tag: "Early Access",
+    wl_section_title: "Join the waitlist.<br><em>Be first in line.</em>",
+    wl_section_desc: "Turmak.uz is launching soon. Early users get exclusive perks, free access, and priority support.",
+    wl_perk1: "First access to the app",
+    wl_perk2: "0% commission at launch",
+    wl_perk3: "Direct line to our team",
+    wl_counter: "200+ people already signed up",
+    wl_form_title: "Sign Up",
+    wl_form_sub: "Four questions · One minute",
+    wl_name: "Your Name",
+    wl_name_ph: "e.g. John Smith",
+    wl_phone: "Phone Number",
+    wl_role: "Who are you?",
+    wl_user: "Client",
+    wl_master: "Barber",
+    wl_owner: "Owner",
+    wl_telegram: "Telegram Username",
+    wl_submit: "Join Waitlist",
+    wl_success_title: "You're in!",
+    wl_success_desc: "We'll reach out via Telegram soon."
   }
 };
 
@@ -327,6 +421,13 @@ function setLanguage(lang) {
     const key = el.getAttribute("data-i18n");
     if (translations[lang][key]) {
       el.innerHTML = translations[lang][key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+    const key = el.getAttribute("data-i18n-ph");
+    if (translations[lang] && translations[lang][key]) {
+      el.placeholder = translations[lang][key];
     }
   });
 
@@ -382,7 +483,11 @@ function animateCounter(el) {
     const eased = 1 - Math.pow(1 - progress, 3);
     el.textContent = Math.floor(eased * target);
     if (progress < 1) requestAnimationFrame(tick);
-    else el.textContent = target;
+    else {
+      el.textContent = target;
+      el.classList.add('counter-peak');
+      setTimeout(() => el.classList.remove('counter-peak'), 1100);
+    }
   }
 
   requestAnimationFrame(tick);
@@ -478,7 +583,7 @@ function animateRing() {
 animateRing();
 
 // Hover detection on interactive elements
-document.querySelectorAll('a, button, .portfolio-item, .bento-card, .profile-mock, .btn-store, .service-item, .time-slot, .cal-day, .social-icon').forEach(el => {
+document.querySelectorAll('a, button, .portfolio-item, .bento-card, .profile-mock, .service-item, .time-slot, .cal-day, .social-icon').forEach(el => {
   el.addEventListener('mouseenter', () => {
     dot.classList.add('hovering');
     ring.classList.add('hovering');
@@ -516,3 +621,101 @@ if (menuToggle) {
 window.closeMenu = function () {
   body.classList.remove('nav-open');
 }
+
+// ===== WAITLIST FORM =====
+async function submitWaitlist(e) {
+  e.preventDefault();
+  const name     = document.getElementById('wlName').value.trim();
+  const phone    = document.getElementById('wlPhone').value.trim();
+  const telegram = document.getElementById('wlTelegram').value.trim();
+  const role     = document.querySelector('input[name="wlRole"]:checked').value;
+
+  if (!name || !phone || !telegram) return;
+
+  const submitBtn = document.getElementById('wlSubmitBtn');
+  submitBtn.disabled = true;
+  submitBtn.style.opacity = '0.7';
+
+  const roleLabels = {
+    uz: { user: 'Mijoz',   master: 'Barber/Usta',    owner: 'Barbershop egasi'    },
+    ru: { user: 'Клиент',  master: 'Барбер/Мастер',  owner: 'Владелец барбершопа' },
+    en: { user: 'Client',  master: 'Barber/Master',   owner: 'Shop Owner'          }
+  };
+  const roleLabel = (roleLabels[currentLang] || roleLabels.en)[role] || role;
+  const tgHandle  = telegram.startsWith('@') ? telegram : '@' + telegram;
+
+  const text = [
+    '🎉 <b>Yangi Waitlist!</b>',
+    '',
+    `👤 <b>Ism:</b> ${name}`,
+    `📞 <b>Telefon:</b> ${phone}`,
+    `🔰 <b>Rol:</b> ${roleLabel}`,
+    `📱 <b>Telegram:</b> ${tgHandle}`,
+    `🌐 <b>Til:</b> ${currentLang.toUpperCase()}`
+  ].join('\n');
+
+  try {
+    const res = await fetch('https://api.telegram.org/bot8702074605:AAEj7O2exytwmECs1d2Q1eAIq38X_a1LtaI/sendMessage', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: 1142658539, text, parse_mode: 'HTML' })
+    });
+    if (!res.ok) console.error('Telegram API error:', await res.text());
+  } catch (err) {
+    console.error('Telegram notify failed:', err);
+  }
+
+  document.getElementById('wlFormInner').style.display = 'none';
+  const successEl = document.getElementById('wlSuccessInner');
+  successEl.style.display = 'flex';
+  setLanguage(currentLang);
+  launchConfetti();
+}
+
+// ===== CONFETTI BURST =====
+function launchConfetti() {
+  const colors = ['#d2a84e', '#a8832c', '#f0d080', '#fff8e6', '#ffffff', '#e8c060', '#c49240'];
+  for (let i = 0; i < 72; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-particle';
+    const isCircle = Math.random() > 0.5;
+    const size = Math.random() * 9 + 4;
+    const duration = Math.random() * 1800 + 1100;
+    const delay = Math.random() * 600;
+    el.style.cssText = [
+      `left:${Math.random() * 100}vw`,
+      `width:${size}px`,
+      `height:${isCircle ? size : size * 2.5}px`,
+      `background:${colors[Math.floor(Math.random() * colors.length)]}`,
+      `animation-duration:${duration}ms`,
+      `animation-delay:${delay}ms`,
+      `border-radius:${isCircle ? '50%' : '2px'}`,
+    ].join(';');
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), duration + delay + 200);
+  }
+}
+
+// ===== REVENUE BAR — SCROLL TRIGGER =====
+const revBar = document.querySelector('.revenue-progress-bar');
+if (revBar) {
+  const revObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      revBar.classList.add('rev-play');
+      revObserver.disconnect();
+    }
+  }, { threshold: 0.4 });
+  const revWidget = revBar.closest('.rev-widget') || revBar.parentElement;
+  if (revWidget) revObserver.observe(revWidget);
+}
+
+// ===== STEP CIRCLE ENTRANCE PULSE =====
+const stepPulseObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('step-animated');
+      stepPulseObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.45 });
+document.querySelectorAll('.step-item').forEach(el => stepPulseObserver.observe(el));

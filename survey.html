@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turmak — So'rovnoma | Опрос</title>
+  <meta name="description" content="3 daqiqa — Turmakni yaxshiroq qilishga yordam bering">
+  <meta property="og:title" content="Turmak So'rovnomasi">
+  <meta property="og:description" content="Barbershop bronlash haqida fikringizni bildiring">
+  <meta property="og:image" content="https://turmak.uz/banner.png">
+  <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap');</style>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    html, body { min-height: 100vh; }
+    body { background: var(--bg); display: flex; flex-direction: column; }
+    /* Restore cursor hidden by style.css custom-cursor rule */
+    body, a, button { cursor: auto; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; }
+
+    /* ── Minimal nav ── */
+    .s-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--navbar-bg);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      height: 64px; display: flex; align-items: center;
+    }
+    .s-nav-inner {
+      max-width: 700px; margin: 0 auto; padding: 0 24px;
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .s-logo { font-family: var(--font-heading); font-weight: 800; font-size: 18px; color: var(--text); text-decoration: none; letter-spacing: -0.5px; }
+    .s-logo span { color: var(--primary); }
+
+    /* ── Language switch — prominent gold style ── */
+    .s-lang-wrap {
+      display: flex; background: var(--bg-3); padding: 4px;
+      border-radius: 12px; border: 1px solid var(--border); gap: 2px;
+    }
+    .s-lang-btn {
+      padding: 8px 18px; border-radius: 9px; border: none; background: none;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
+      color: var(--text-dim); cursor: pointer; font-family: var(--font-heading);
+      transition: all .25s cubic-bezier(0.2,.8,.2,1);
+    }
+    .s-lang-btn:hover:not(.act) { color: var(--text-secondary); }
+    .s-lang-btn.act {
+      background: var(--gradient-gold); color: var(--text-on-gold);
+      box-shadow: 0 2px 12px var(--primary-glow-strong);
+    }
+
+    /* ── Hero ── */
+    .s-hero { padding: 112px 24px 44px; text-align: center; }
+    .s-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 14px; border-radius: 100px;
+      background: var(--primary-glow); border: 1px solid var(--primary-glow-strong);
+      color: var(--primary); font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.8px;
+      margin-bottom: 20px; font-family: var(--font-body);
+    }
+    .s-hero h1 {
+      font-family: var(--font-heading); font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800; color: var(--text); line-height: 1.15; margin-bottom: 14px;
+    }
+    .s-hero h1 em {
+      font-style: normal; background: var(--gradient-gold);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .s-hero p { font-size: 17px; color: var(--text-secondary); max-width: 480px; margin: 0 auto; line-height: 1.65; }
+    .s-hero-meta { display: flex; gap: 20px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+    .s-hero-meta span { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-dim); }
+
+    /* ── Card ── */
+    .s-wrap { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 0 20px 80px; }
+    .s-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 24px; padding: 36px 40px;
+      width: 100%; max-width: 640px; min-height: 380px;
+    }
+    @media (max-width: 600px) {
+      .s-card { padding: 24px 20px; border-radius: 20px; }
+      .s-hero { padding: 96px 20px 32px; }
+    }
+
+    /* ── Animations ── */
+    .s-step { animation: sIn .36s cubic-bezier(0.34,1.56,0.64,1) both; }
+    .s-step.rev { animation: sInR .36s cubic-bezier(0.34,1.56,0.64,1) both; }
+    @keyframes sIn  { from { opacity:0; transform:translateX(28px);  } to { opacity:1; transform:translateX(0); } }
+    @keyframes sInR { from { opacity:0; transform:translateX(-28px); } to { opacity:1; transform:translateX(0); } }
+
+    /* ── Progress ── */
+    .s-prog { margin-bottom: 26px; }
+    .s-prog-hd { display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .s-prog-lbl { font-size: 12px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.6px; }
+    .s-prog-cnt { font-size: 12px; color: var(--text-dim); }
+    .s-prog-track { height: 3px; background: var(--border); border-radius: 100px; overflow: hidden; }
+    .s-prog-fill { height: 100%; background: var(--gradient-gold); border-radius: 100px; transition: width .5s cubic-bezier(0.34,1.56,0.64,1); }
+
+    /* ── Role picker ── */
+    .s-role-title { font-family: var(--font-heading); font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .s-role-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 24px; }
+    .s-role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 480px) { .s-role-grid { grid-template-columns: 1fr; } }
+    .s-role-card {
+      background: var(--bg-3); border: 2px solid var(--border); border-radius: 20px;
+      padding: 28px 20px; cursor: pointer; transition: all .3s cubic-bezier(0.2,.8,.2,1);
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+    }
+    .s-role-card:hover, .s-role-card:focus-visible {
+      border-color: var(--primary); background: var(--primary-glow);
+      transform: translateY(-3px); box-shadow: 0 12px 32px var(--primary-glow-strong);
+      outline: none;
+    }
+    @media (max-width: 480px) { .s-role-card { flex-direction: row; text-align: left; padding: 20px; gap: 14px; } }
+    .s-role-ico  { font-size: 44px; line-height: 1; }
+    .s-role-name { font-family: var(--font-heading); font-size: 17px; font-weight: 700; color: var(--text); }
+    .s-role-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+    /* ── Question ── */
+    .s-q-text { font-family: var(--font-heading); font-size: clamp(17px,2.5vw,21px); font-weight: 700; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+    .s-q-hint { font-size: 13px; color: var(--text-dim); margin-bottom: 22px; }
+
+    /* ── Options ── */
+    .s-opts { display: flex; flex-direction: column; gap: 9px; }
+    .s-opt {
+      display: flex; align-items: center; gap: 13px;
+      padding: 14px 18px; background: var(--bg-3); border: 1.5px solid var(--border);
+      border-radius: 14px; cursor: pointer; transition: all .3s cubic-bezier(0.2,.8,.2,1);
+      width: 100%; text-align: left;
+    }
+    .s-opt:hover { border-color: var(--primary); background: var(--primary-glow); }
+    .s-opt.sel   { border-color: var(--primary); background: var(--primary-glow); box-shadow: 0 0 0 1px var(--primary); }
+    .s-opt-ico   { font-size: 20px; width: 28px; text-align: center; flex-shrink: 0; }
+    .s-opt-lbl   { font-size: 15px; font-weight: 500; color: var(--text); flex: 1; }
+    .s-opt-chk-wrap { margin-left: auto; flex-shrink: 0; display: flex; align-items: center; }
+    .s-opt-chk   {
+      width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border);
+      transition: all .3s cubic-bezier(0.2,.8,.2,1);
+      display: flex; align-items: center; justify-content: center;
+    }
+    span > .s-opt-chk { transform: scaleX(-1); }
+    .s-opt.multi .s-opt-chk { border-radius: 6px; }
+    .s-opt.sel   .s-opt-chk { background: var(--gradient-gold); border-color: transparent; }
+    .s-opt.sel:not(.multi) .s-opt-chk::after {
+      content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--text-on-gold);
+    }
+    .s-opt.sel.multi .s-opt-chk::after {
+      content: ''; display: block; width: 10px; height: 6px;
+      border-bottom: 2.5px solid var(--text-on-gold); border-right: 2.5px solid var(--text-on-gold);
+      transform: rotate(45deg) translate(-1px, -1px);
+    }
+
+    /* ── Nav buttons ── */
+    .s-nav-btns { display: flex; justify-content: space-between; align-items: center; margin-top: 26px; }
+    .s-btn-back {
+      background: none; border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 20px; color: var(--text-secondary); font-size: 14px; font-weight: 500;
+      cursor: pointer; transition: all .3s; font-family: var(--font-body);
+    }
+    .s-btn-back:hover { border-color: var(--border-hover); color: var(--text); }
+    .s-btn-next {
+      background: var(--gradient-gold); border: none; border-radius: 12px;
+      padding: 12px 28px; color: var(--text-on-gold); font-size: 15px; font-weight: 700;
+      cursor: pointer; transition: all .3s; font-family: var(--font-heading);
+      display: flex; align-items: center; gap: 6px; margin-left: auto;
+    }
+    .s-btn-next:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 24px var(--primary-glow-strong); }
+    .s-btn-next:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* ── Contact ── */
+    .s-contact-note { font-size: 14px; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.6; }
+    .s-fields { display: flex; flex-direction: column; gap: 12px; }
+    .s-input {
+      background: var(--bg-3); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 14px 18px; font-size: 15px; color: var(--text); font-family: var(--font-body);
+      outline: none; width: 100%; transition: border-color .3s;
+    }
+    .s-input::placeholder { color: var(--text-dim); }
+    .s-input:focus { border-color: var(--primary); }
+    .s-skip {
+      background: none; border: none; color: var(--text-dim); font-size: 13px;
+      cursor: pointer; font-family: var(--font-body); padding: 0; transition: color .3s;
+    }
+    .s-skip:hover { color: var(--text-secondary); }
+
+    /* ── Thank you ── */
+    .s-ty { text-align: center; padding: 12px 0 4px; }
+    .s-ty-ico { font-size: 72px; display: block; margin-bottom: 20px; animation: sPopIn .55s cubic-bezier(0.34,1.56,0.64,1) both; }
+    @keyframes sPopIn { from { transform:scale(.2); opacity:0; } to { transform:scale(1); opacity:1; } }
+    .s-ty-title { font-family: var(--font-heading); font-size: 26px; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+    .s-ty-sub   { font-size: 16px; color: var(--text-secondary); max-width: 380px; margin: 0 auto 28px; line-height: 1.65; }
+    .s-ty-btns  { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .s-ty-btn {
+      display: flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px;
+      font-size: 14px; font-weight: 600; cursor: pointer; transition: all .3s;
+      font-family: var(--font-body); text-decoration: none;
+      border: 1px solid var(--border); background: var(--bg-3); color: var(--text);
+    }
+    .s-ty-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .s-ty-btn.gold { background: var(--gradient-gold); border-color: transparent; color: var(--text-on-gold); }
+    .s-ty-btn.gold:hover { box-shadow: 0 8px 24px var(--primary-glow-strong); color: var(--text-on-gold); }
+  </style>
+</head>
+<body>
+
+  <nav class="s-nav">
+    <div class="s-nav-inner">
+      <a href="index.html" class="s-logo">turmak<span>.uz</span></a>
+      <div class="s-lang-wrap">
+        <button class="s-lang-btn act" id="langUz" onclick="setLang('uz')">UZ</button>
+        <button class="s-lang-btn"     id="langRu" onclick="setLang('ru')">RU</button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="s-hero">
+    <div class="s-badge">📊 <span data-t="badge"></span></div>
+    <h1><span data-t="hero_h1a"></span> <em data-t="hero_h1b"></em></h1>
+    <p data-t="hero_sub"></p>
+    <div class="s-hero-meta">
+      <span>⏱ <span data-t="meta_time"></span></span>
+      <span>🔒 <span data-t="meta_anon"></span></span>
+      <span>📱 <span data-t="meta_mob"></span></span>
+    </div>
+  </section>
+
+  <div class="s-wrap">
+    <div class="s-card" id="sCard"></div>
+  </div>
+
+<script>
+/* ─── i18n ─── */
+var T = {
+  uz: {
+    badge:'So\'rovnoma', hero_h1a:'Navbat madaniyatini yo\'qotish uchun ilova quryabmiz,', hero_h1b:'qanchalik aktual ekanligi bilmoqchimisiz.',
+    hero_sub:'3 daqiqa vaqtingizni ajrating — natijalar Turmakni siz uchun yaxshiroq qilishga yordam beradi.',
+    meta_time:'3 daqiqa', meta_anon:'Anonim', meta_mob:'Mobil qulay',
+    role_title:'Siz kim?', role_sub:'Siz uchun maxsus savollarga o\'tamiz.',
+    barber_name:'Barber / Sartarosh', barber_desc:'Sartaroshxonada ishlayman',
+    user_name:'Mijoz', user_desc:'Sartaroshxonaga boraman',
+    step_of:'dan', back:'← Ortga', next:'Davom →', finish:'Yakunlash ✓',
+    skip:'O\'tkazib yuborish', multi_hint:'(bir nechta tanlash mumkin)',
+    contact_title:'Siz bilan bog\'lansak bo\'ladimi?',
+    contact_sub:'Bu ixtiyoriy — Turmak ishga tushganda xabar beramiz.',
+    ph_name:'Ismingiz', ph_phone:'Telefon (+998 ...)', ph_tg:'Telegram (@username)',
+    ty_title:'Rahmat! 🙏',
+    ty_sub:'Javoblaringiz Turmakni yaxshilashga yordam beradi!',
+    share:'📤 Do\'stlarga yuboring', home:'← Asosiy sahifa',
+  },
+  ru: {
+    badge:'Опрос', hero_h1a:'Насколько Turmak', hero_h1b:'нужен вам?',
+    hero_sub:'3 минуты — помогите сделать Turmak лучше для вас.',
+    meta_time:'3 минуты', meta_anon:'Анонимно', meta_mob:'Мобильная версия',
+    role_title:'Кто вы?', role_sub:'Перейдём к подходящим вопросам.',
+    barber_name:'Барбер / Парикмахер', barber_desc:'Работаю в барбершопе',
+    user_name:'Клиент', user_desc:'Хожу в барбершоп',
+    step_of:'из', back:'← Назад', next:'Далее →', finish:'Завершить ✓',
+    skip:'Пропустить', multi_hint:'(можно выбрать несколько)',
+    contact_title:'Можем ли мы с вами связаться?',
+    contact_sub:'Необязательно — сообщим, когда Turmak запустится.',
+    ph_name:'Ваше имя', ph_phone:'Телефон (+998 ...)', ph_tg:'Telegram (@username)',
+    ty_title:'Спасибо! 🙏',
+    ty_sub:'Ваши ответы помогут улучшить Turmak!',
+    share:'📤 Поделиться с друзьями', home:'← Главная страница',
+  }
+};
+
+/* ─── Questions ─── */
+var Q = {
+  barber: [
+    { id:'methods', type:'multi',
+      uz:'Hozir bronlarni qanday qabul qilasiz?',
+      ru:'Как вы сейчас принимаете записи?',
+      opts:[
+        {id:'phone',  ico:'☎️', uz:'Telefon orqali',           ru:'По телефону'},
+        {id:'social', ico:'📱', uz:'Instagram / Telegram DM',  ru:'Instagram / Telegram'},
+        {id:'walkin', ico:'🚶', uz:'Kelgan navbat',  ru:'Живая очередь'},
+        {id:'app',    ico:'💻', uz:'Boshqa ilova',             ru:'Другое приложение'},
+      ]
+    },
+    { id:'daily', type:'single',
+      uz:'Kuniga nechta mijoz qabul qilasiz?',
+      ru:'Сколько клиентов вы принимаете в день?',
+      opts:[
+        {id:'c1',ico:'🌱',uz:'1–5 ta',   ru:'1–5'},
+        {id:'c2',ico:'✂️',uz:'6–10 ta',  ru:'6–10'},
+        {id:'c3',ico:'🔥',uz:'11–20 ta', ru:'11–20'},
+        {id:'c4',ico:'⚡',uz:'20+ ta',   ru:'20+'},
+      ]
+    },
+    { id:'callpain', type:'single',
+      uz:'Ish paytida qo\'ng\'iroqlar bezovta qiladimi?',
+      ru:'Мешают ли звонки во время работы?',
+      uzHint:'(strijka paytida uzilish, o\'tkazib yuborish...)',
+      ruHint:'(прерывания во время стрижки, пропущенные...)',
+      opts:[
+        {id:'very', ico:'😤',uz:'Ha, juda ko\'p — doim chalg\'itadi', ru:'Да, очень — постоянно мешают'},
+        {id:'some', ico:'😐',uz:'Ba\'zan bezovta bo\'ladi',           ru:'Иногда мешают'},
+        {id:'little',ico:'🙂',uz:'Uncha emas',                       ru:'Не особо'},
+        {id:'no',   ico:'😊',uz:'Yo\'q, muammo yo\'q',               ru:'Нет, всё нормально'},
+      ]
+    },
+    { id:'missed', type:'single',
+      uz:'Javob bera olmay mijoz yo\'qotganmisiz?',
+      ru:'Теряли ли клиентов из-за пропущенных звонков?',
+      opts:[
+        {id:'often', ico:'😢',uz:'Ha, tez-tez',        ru:'Да, часто'},
+        {id:'some',  ico:'🤔',uz:'Ba\'zan',             ru:'Бывает'},
+        {id:'rare',  ico:'🙂',uz:'Kamdan-kam',          ru:'Редко'},
+        {id:'never', ico:'😊',uz:'Yo\'q, hech qachon',  ru:'Нет, никогда'},
+      ]
+    },
+    { id:'wantonline', type:'single',
+      uz:'Mijozlar onlayn bron qilishini xohlaysizmi?',
+      ru:'Хотите, чтобы клиенты записывались онлайн?',
+      opts:[
+        {id:'yes',  ico:'🙌',uz:'Ha, juda xohlayman',        ru:'Да, очень хочу'},
+        {id:'maybe',ico:'🤷',uz:'Ehtimol, foydali bo\'lardi', ru:'Возможно, было бы полезно'},
+        {id:'meh',  ico:'😑',uz:'Farqi yo\'q',               ru:'Мне всё равно'},
+        {id:'no',   ico:'🙅',uz:'Yo\'q',                     ru:'Нет'},
+      ]
+    },
+    { id:'features', type:'multi',
+      uz:'Turmak ilovasida qanday imkoniyat kerak?',
+      ru:'Какие функции нужны вам в Turmak?',
+      opts:[
+        {id:'clients',ico:'👥',uz:'Ko\'proq yangi mijozlar',          ru:'Больше новых клиентов'},
+        {id:'nocalls',ico:'📵',uz:'Qo\'ng\'iroqlardan xalos bo\'lish', ru:'Избавиться от звонков'},
+        {id:'sched',  ico:'📅',uz:'Jadval va bron boshqaruvi',        ru:'Управление расписанием'},
+        {id:'stats',  ico:'📊',uz:'Daromad va statistika',            ru:'Доходы и статистика'},
+      ]
+    },
+    { id:'price', type:'single',
+      uz:'Oyiga qancha to\'lashga tayyor bo\'lardingiz?',
+      ru:'Сколько готовы платить в месяц?',
+      opts:[
+        {id:'free',ico:'🆓',uz:'Faqat bepul bo\'lsa',       ru:'Только если бесплатно'},
+        {id:'low', ico:'💚',uz:'50 000 – 100 000 so\'m',    ru:'50 000 – 100 000 сум'},
+        {id:'mid', ico:'💛',uz:'100 000 – 200 000 so\'m',   ru:'100 000 – 200 000 сум'},
+        {id:'high',ico:'🌟',uz:'200 000+ so\'m',            ru:'200 000+ сум'},
+      ]
+    },
+  ],
+  user: [
+    { id:'howbook', type:'multi',
+      uz:'Sartaroshxonaga qanday bron qilasiz?',
+      ru:'Как вы обычно записываетесь к барберу?',
+      opts:[
+        {id:'phone', ico:'☎️',uz:'Telefon orqali',       ru:'По телефону'},
+        {id:'social',ico:'📱',uz:'Instagram / Telegram', ru:'Instagram / Telegram'},
+        {id:'walkin',ico:'🚶',uz:'Kelib o\'tiraman',     ru:'Просто прихожу'},
+        {id:'app',   ico:'📲',uz:'Ilova orqali',         ru:'Через приложение'},
+      ]
+    },
+    { id:'freq', type:'single',
+      uz:'Qanchalik tez-tez sartaroshxonaga borasiz?',
+      ru:'Как часто вы ходите в барбершоп?',
+      opts:[
+        {id:'weekly',   ico:'🔁',uz:'Haftada bir',    ru:'Раз в неделю'},
+        {id:'biweekly', ico:'📅',uz:'2 haftada bir',  ru:'Раз в 2 недели'},
+        {id:'monthly',  ico:'🗓',uz:'Oyda bir',       ru:'Раз в месяц'},
+        {id:'rarely',   ico:'🌙',uz:'Kamdan-kam',     ru:'Редко'},
+      ]
+    },
+    { id:'ownbarber', type:'single',
+      uz:'O\'zingizning doimiy sartaroshingiz bormi?',
+      ru:'Есть ли у вас постоянный барбер?',
+      opts:[
+        {id:'always',ico:'🤝',uz:'Ha, doim bir xilga boraman',   ru:'Да, всегда к одному'},
+        {id:'some',  ico:'🔄',uz:'Ba\'zan o\'zgartirib turaman', ru:'Иногда меняю'},
+        {id:'no',    ico:'🎲',uz:'Farq qilmaydi',                ru:'Всё равно к кому'},
+      ]
+    },
+    { id:'bookpain', type:'single',
+      uz:'Bron qilishda qiyinchilikka duch kelganmisiz?',
+      ru:'Сталкивались ли вы с трудностями при записи?',
+      uzHint:'(band, javob bermadi, to\'liq jadval...)',
+      ruHint:'(занято, не отвечают, нет мест...)',
+      opts:[
+        {id:'often',ico:'😩',uz:'Ha, ko\'p marta — juda noqulay!', ru:'Да, часто — очень неудобно!'},
+        {id:'some', ico:'😕',uz:'Ba\'zan bo\'lgan',                 ru:'Иногда бывает'},
+        {id:'no',   ico:'😊',uz:'Yo\'q, muammo bo\'lmagan',         ru:'Нет, всё хорошо'},
+      ]
+    },
+    { id:'online', type:'single',
+      uz:'Onlayn bron vs telefon qo\'ng\'iroq — qaysi afzal?',
+      ru:'Онлайн-запись или звонок — что предпочитаете?',
+      opts:[
+        {id:'online',ico:'📲',uz:'Onlayn — qulay va tez',  ru:'Онлайн — удобно и быстро'},
+        {id:'phone', ico:'☎️',uz:'Telefon — aniqroq',       ru:'Звонок — надёжнее'},
+        {id:'meh',   ico:'🤷',uz:'Farqi yo\'q',             ru:'Мне всё равно'},
+      ]
+    },
+    { id:'features', type:'multi',
+      uz:'Ilovada qanday imkoniyat muhim?',
+      ru:'Какие функции важны в приложении?',
+      opts:[
+        {id:'avail', ico:'🗓',uz:'Barberning bo\'sh vaqtini ko\'rish', ru:'Видеть свободное время барбера'},
+        {id:'remind',ico:'🔔',uz:'Eslatmalar (SMS bron oldidan)',      ru:'Напоминания перед визитом'},
+        {id:'prices',ico:'💰',uz:'Narxlar va xizmatlar',              ru:'Цены и услуги'},
+        {id:'reviews',ico:'⭐',uz:'Sharhlar va reytinglar',           ru:'Отзывы и рейтинги'},
+      ]
+    },
+    { id:'woulduse', type:'single',
+      uz:'Turmak ilovasini ishlatarmidingiz?',
+      ru:'Стали бы вы пользоваться приложением Turmak?',
+      uzHint:'(onlayn bron + sartarosh tanlash + eslatmalar)',
+      ruHint:'(онлайн-запись + выбор барбера + напоминания)',
+      opts:[
+        {id:'yes',  ico:'🙌',uz:'Ha, albatta!',       ru:'Да, обязательно!'},
+        {id:'try',  ico:'🙂',uz:'Ko\'rib ko\'rardim', ru:'Попробовал бы'},
+        {id:'maybe',ico:'🤔',uz:'Ehtimol',            ru:'Возможно'},
+        {id:'no',   ico:'🙅',uz:'Yo\'q',              ru:'Нет'},
+      ]
+    },
+  ]
+};
+
+/* ─── State ─── */
+var lang    = localStorage.getItem('turmak_lang') || 'uz';
+var role    = null;
+var step    = -1;   // -1=role, 0..N-1=questions, N=contact, N+1=thanks
+var answers = {};
+var contact = {};
+var goBack  = false;
+
+/* URL pre-select */
+(function(){
+  var p = new URLSearchParams(location.search);
+  if (p.get('role')==='barber'){ role='barber'; step=0; }
+  if (p.get('role')==='user')  { role='user';   step=0; }
+})();
+
+/* ─── Lang ─── */
+function t(k){ return (T[lang]&&T[lang][k])||k; }
+
+function setLang(l){
+  lang = l;
+  localStorage.setItem('turmak_lang', l);
+  document.documentElement.lang = l;
+  ['uz','ru'].forEach(function(x){
+    var b = document.getElementById('lang'+x.charAt(0).toUpperCase()+x.slice(1));
+    if(b) b.classList.toggle('act', x===l);
+  });
+  document.querySelectorAll('[data-t]').forEach(function(el){
+    var k = el.getAttribute('data-t');
+    if(T[lang][k] !== undefined) el.textContent = T[lang][k];
+  });
+  render();
+}
+
+/* ─── Render ─── */
+function render(back){
+  goBack = !!back;
+  var card = document.getElementById('sCard');
+  if(!card) return;
+  var html = '';
+  if(step === -1){
+    html = renderRole();
+  } else {
+    var qs = Q[role];
+    if(step < qs.length)          html = renderQuestion(step);
+    else if(step === qs.length)    html = renderContact();
+    else                           html = renderThanks();
+  }
+  card.innerHTML = html;
+  attachListeners();
+}
+
+/* ─── Role picker ─── */
+function renderRole(){
+  return '<div class="s-step'+(goBack?' rev':'')+'">'+
+    '<div class="s-role-title">'+t('role_title')+'</div>'+
+    '<div class="s-role-sub">'+t('role_sub')+'</div>'+
+    '<div class="s-role-grid">'+
+      '<button class="s-role-card" data-role="barber">'+
+        '<span class="s-role-ico">✂️</span>'+
+        '<div><div class="s-role-name">'+t('barber_name')+'</div>'+
+        '<div class="s-role-desc">'+t('barber_desc')+'</div></div>'+
+      '</button>'+
+      '<button class="s-role-card" data-role="user">'+
+        '<span class="s-role-ico">💈</span>'+
+        '<div><div class="s-role-name">'+t('user_name')+'</div>'+
+        '<div class="s-role-desc">'+t('user_desc')+'</div></div>'+
+      '</button>'+
+    '</div>'+
+  '</div>';
+}
+
+/* ─── Question ─── */
+function renderQuestion(idx){
+  var qs  = Q[role];
+  var q   = qs[idx];
+  var pct = Math.round((idx / qs.length) * 100);
+  var sel = answers[q.id] ? (Array.isArray(answers[q.id]) ? answers[q.id] : [answers[q.id]]) : [];
+  var hint = q[lang+'Hint'] || (q.type==='multi' ? t('multi_hint') : '');
+  var roleLbl = role==='barber' ? '✂️ '+t('barber_name') : '💈 '+t('user_name');
+
+  var optsHtml = q.opts.map(function(o){
+    var isSel = sel.indexOf(o.id) !== -1;
+    return '<button class="s-opt'+(q.type==='multi'?' multi':'')+(isSel?' sel':'')+'" data-opt="'+o.id+'">'+
+      '<span class="s-opt-ico">'+o.ico+'</span>'+
+      '<span class="s-opt-lbl">'+o[lang]+'</span>'+
+      '<span class="s-opt-chk-wrap"><span class="s-opt-chk"></span></span>'+
+    '</button>';
+  }).join('');
+
+  var hasAns = sel.length > 0;
+  var isLast = idx === qs.length - 1;
+
+  return '<div class="s-step'+(goBack?' rev':'')+'">'+
+    '<div class="s-prog">'+
+      '<div class="s-prog-hd">'+
+        '<span class="s-prog-lbl">'+t('step_of').replace('dan','').replace('из','')+ ' '+(idx+1)+' / '+qs.length+'</span>'+
+        '<span class="s-prog-cnt">'+roleLbl+'</span>'+
+      '</div>'+
+      '<div class="s-prog-track"><div class="s-prog-fill" style="width:'+pct+'%"></div></div>'+
+    '</div>'+
+    '<div class="s-q-text">'+q[lang]+'</div>'+
+    (hint ? '<div class="s-q-hint">'+hint+'</div>' : '')+
+    '<div class="s-opts">'+optsHtml+'</div>'+
+    '<div class="s-nav-btns">'+
+      '<button class="s-btn-back" id="sBtnBack">'+t('back')+'</button>'+
+      '<button class="s-btn-next" id="sBtnNext"'+(hasAns?'':' disabled')+'>'+
+        (isLast ? t('finish') : t('next'))+
+      '</button>'+
+    '</div>'+
+  '</div>';
+}
+
+/* ─── Contact ─── */
+function renderContact(){
+  return '<div class="s-step'+(goBack?' rev':'')+'">'+
+    '<div class="s-prog">'+
+      '<div class="s-prog-hd"><span class="s-prog-lbl">'+t('contact_title')+'</span></div>'+
+      '<div class="s-prog-track"><div class="s-prog-fill" style="width:95%"></div></div>'+
+    '</div>'+
+    '<p class="s-contact-note">'+t('contact_sub')+'</p>'+
+    '<div class="s-fields">'+
+      '<input class="s-input" id="cName"  type="text" placeholder="'+t('ph_name')+'" value="'+(contact.name||'')+'">'+
+      '<input class="s-input" id="cPhone" type="tel"  placeholder="'+t('ph_phone')+'" value="'+(contact.phone||'')+'">'+
+      '<input class="s-input" id="cTg"    type="text" placeholder="'+t('ph_tg')+'" value="'+(contact.tg||'')+'">'+
+    '</div>'+
+    '<div class="s-nav-btns" style="margin-top:20px">'+
+      '<button class="s-btn-back" id="sBtnBack">'+t('back')+'</button>'+
+      '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">'+
+        '<button class="s-btn-next" id="sBtnNext">'+t('finish')+'</button>'+
+        '<button class="s-skip" id="sBtnSkip">'+t('skip')+'</button>'+
+      '</div>'+
+    '</div>'+
+  '</div>';
+}
+
+/* ─── Thanks ─── */
+function renderThanks(){
+  return '<div class="s-step s-ty">'+
+    '<span class="s-ty-ico">🎉</span>'+
+    '<div class="s-ty-title">'+t('ty_title')+'</div>'+
+    '<p class="s-ty-sub">'+t('ty_sub')+'</p>'+
+    '<div class="s-ty-btns">'+
+      '<button class="s-ty-btn" id="tyShare">'+t('share')+'</button>'+
+      '<a class="s-ty-btn gold" href="index.html">'+t('home')+'</a>'+
+    '</div>'+
+  '</div>';
+}
+
+/* ─── Attach listeners ─── */
+function attachListeners(){
+  if(step === -1){
+    document.querySelectorAll('.s-role-card').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        role = btn.dataset.role; step = 0; render(false);
+      });
+    });
+    return;
+  }
+
+  var qs = Q[role];
+
+  /* Question step */
+  if(step < qs.length){
+    var q   = qs[step];
+    var sel = answers[q.id] ? (Array.isArray(answers[q.id]) ? answers[q.id].slice() : [answers[q.id]]) : [];
+
+    function updateNext(){
+      var btn = document.getElementById('sBtnNext');
+      if(btn) btn.disabled = sel.length === 0;
+    }
+
+    document.querySelectorAll('.s-opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.dataset.opt;
+        if(q.type === 'single'){
+          sel = [id];
+          document.querySelectorAll('.s-opt').forEach(function(b){ b.classList.remove('sel'); });
+          btn.classList.add('sel');
+          answers[q.id] = id;
+          updateNext();
+          setTimeout(function(){ step++; render(false); }, 240);
+        } else {
+          var i = sel.indexOf(id);
+          if(i === -1){ sel.push(id); btn.classList.add('sel'); }
+          else        { sel.splice(i,1); btn.classList.remove('sel'); }
+          answers[q.id] = sel.slice();
+          updateNext();
+        }
+      });
+    });
+
+    var backBtn = document.getElementById('sBtnBack');
+    if(backBtn) backBtn.addEventListener('click', function(){
+      if(step === 0){ step = -1; role = null; render(true); }
+      else{ step--; render(true); }
+    });
+
+    var nextBtn = document.getElementById('sBtnNext');
+    if(nextBtn) nextBtn.addEventListener('click', function(){
+      if(sel.length === 0) return;
+      step++; render(false);
+    });
+    return;
+  }
+
+  /* Contact step */
+  if(step === qs.length){
+    var backBtn2 = document.getElementById('sBtnBack');
+    if(backBtn2) backBtn2.addEventListener('click', function(){ step--; render(true); });
+
+    function doFinish(){
+      contact = {
+        name:  (document.getElementById('cName')  ||{}).value||'',
+        phone: (document.getElementById('cPhone') ||{}).value||'',
+        tg:    (document.getElementById('cTg')    ||{}).value||'',
+      };
+      submitSurvey();
+      step++; render(false);
+    }
+    var nextBtn2 = document.getElementById('sBtnNext');
+    var skipBtn  = document.getElementById('sBtnSkip');
+    if(nextBtn2) nextBtn2.addEventListener('click', doFinish);
+    if(skipBtn)  skipBtn.addEventListener('click',  doFinish);
+    return;
+  }
+
+  /* Thanks step */
+  var shareBtn = document.getElementById('tyShare');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      var url  = location.origin + location.pathname;
+      var text = lang==='uz'
+        ? 'Turmak so\'rovnomasida qatnashing: '+url
+        : 'Пройдите опрос Turmak: '+url;
+      if(navigator.share){
+        navigator.share({title:'Turmak',text:text,url:url});
+      } else if(navigator.clipboard){
+        navigator.clipboard.writeText(text).then(function(){
+          var o = shareBtn.textContent;
+          shareBtn.textContent = '✓ Nusxalandi!';
+          setTimeout(function(){ shareBtn.textContent = o; }, 2000);
+        });
+      }
+    });
+  }
+}
+
+/* ─── Submit ─── */
+function submitSurvey(){
+  var payload = {
+    role: role, lang: lang,
+    answers: answers, contact: contact,
+    ua: navigator.userAgent,
+  };
+  // Save locally as backup
+  try {
+    var prev = JSON.parse(localStorage.getItem('turmak_surveys')||'[]');
+    prev.push(payload);
+    localStorage.setItem('turmak_surveys', JSON.stringify(prev));
+  } catch(e){}
+  // Send to API (MongoDB + Telegram notification)
+  fetch('https://turmak-api.vercel.app/api/survey', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(payload)
+  }).catch(function(){});
+}
+
+/* ─── Boot ─── */
+setLang(lang);
+render();
+</script>
+</body>
+</html>
